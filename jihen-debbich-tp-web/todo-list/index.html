@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Agenda &amp; To-Do List — Jihen Debbiche</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="planner-header">
+      <div class="header-top">
+        <span class="current-date" id="today-label">Jeudi 17 Décembre 2026</span>
+        <a href="../index.html" class="back-home">Accueil TP</a>
+      </div>
+      <h1>Aujourd'hui</h1>
+
+      <!-- Bandeau semaine inspiré de la maquette mobile -->
+      <div class="week-strip" aria-label="Jours de la semaine">
+        <div class="day-pill"><span>Lun</span><strong>14</strong></div>
+        <div class="day-pill"><span>Mar</span><strong>15</strong></div>
+        <div class="day-pill"><span>Mer</span><strong>16</strong></div>
+        <div class="day-pill active"><span>Jeu</span><strong>17</strong></div>
+        <div class="day-pill"><span>Ven</span><strong>18</strong></div>
+        <div class="day-pill"><span>Sam</span><strong>19</strong></div>
+        <div class="day-pill"><span>Dim</span><strong>20</strong></div>
+      </div>
+    </header>
+
+    <!-- Formulaire d'ajout -->
+    <form id="todo-form" class="add-form" aria-label="Ajouter une nouvelle tâche">
+      <div class="input-row">
+        <label for="task-input" class="sr-only">Nouvelle tâche</label>
+        <input type="text" id="task-input" placeholder="Ajouter une tâche (ex: Réviser SQL & ETL)..." autocomplete="off">
+        <label for="task-time" class="sr-only">Heure</label>
+        <input type="time" id="task-time" value="10:00">
+        <button type="submit" class="btn-add" aria-label="Ajouter">+</button>
+      </div>
+      <p id="input-error" class="error-text" role="alert"></p>
+    </form>
+
+    <!-- Compteur & Filtres -->
+    <section class="controls-bar" aria-label="Filtres des tâches">
+      <span id="remaining-count" class="counter-badge">0 tâche restante</span>
+      <div class="filters" role="group" aria-label="Filtrer par statut">
+        <button type="button" class="filter-chip active" data-filter="all">Toutes</button>
+        <button type="button" class="filter-chip" data-filter="active">Actives</button>
+        <button type="button" class="filter-chip" data-filter="completed">Terminées</button>
+      </div>
+    </section>
+
+    <!-- Liste Timeline -->
+    <section aria-label="Liste des tâches du jour">
+      <ul id="task-list" class="timeline-list"></ul>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierre-Feuille-Ciseaux — Jihen Debbiche</title>
+  <link rel="stylesheet" href="css/style.css">
+   <script src="js/script.js"></script>
+</head>
+<body>
+  <main class="game-wrapper">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Projet 5</p>
+        <h1>Pierre &bull; Feuille &bull; Ciseaux</h1>
+      </div>
+      <a href="../index.html" class="back-btn">&larr; Accueil TP</a>
+    </header>
+
+    <section class="scoreboard" aria-label="Tableau des scores">
+      <div class="score-box">
+        <span class="player-name">Vous</span>
+        <strong id="player-score" class="score-value">0</strong>
+        <div class="pips" id="player-pips" aria-hidden="true">
+          <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+        </div>
+      </div>
+      <div class="vs-badge">Premier à 5</div>
+      <div class="score-box">
+        <span class="player-name">Ordinateur</span>
+        <strong id="cpu-score" class="score-value">0</strong>
+        <div class="pips" id="cpu-pips" aria-hidden="true">
+          <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="arena" id="arena" aria-live="polite">
+      <p id="round-status" class="status-msg">Choisissez votre coup pour démarrer la manche !</p>
+      <div class="duel" id="duel">
+        <div class="picked">
+          <span class="picked-label">Votre choix</span>
+          <span id="player-hand" class="hand" aria-hidden="true">&#10067;</span>
+          <strong id="player-pick">&mdash;</strong>
+        </div>
+        <div class="duel-vs" aria-hidden="true">VS</div>
+        <div class="picked">
+          <span class="picked-label">Choix de l'ordinateur</span>
+          <span id="cpu-hand" class="hand" aria-hidden="true">&#10067;</span>
+          <strong id="cpu-pick">&mdash;</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Boutons de jeu">
+      <button type="button" class="choice-btn" data-choice="pierre">
+        <span class="emoji" aria-hidden="true">&#9994;</span>
+        <span>Pierre</span>
+      </button>
+      <button type="button" class="choice-btn" data-choice="feuille">
+        <span class="emoji" aria-hidden="true">&#9995;</span>
+        <span>Feuille</span>
+      </button>
+      <button type="button" class="choice-btn" data-choice="ciseaux">
+        <span class="emoji" aria-hidden="true">&#9996;</span>
+        <span>Ciseaux</span>
+      </button>
+    </section>
+
+    <div class="reset-row">
+      <button type="button" id="reset-btn" class="reset-btn">Rejouer / Réinitialiser</button>
+    </div>
+
+    <section class="history-section" aria-label="Historique des manches">
+      <h2>Historique des manches</h2>
+      <ul id="history-list" class="history-list">
+        <li class="history-empty">Aucune manche jouée pour le moment.</li>
+      </ul>
+    </section>
+  </main>
+
+ 
+</body>
+</html>

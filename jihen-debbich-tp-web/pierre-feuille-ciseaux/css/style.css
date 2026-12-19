@@ -1,0 +1,413 @@
+/* Jeu Pierre-Feuille-Ciseaux — Palette Rouge Carmin */
+:root {
+  --bg: #FDF7F7;
+  --card: #FFFFFF;
+  --accent: #9B1C24;
+  --accent-dark: #5C1116;
+  --accent-soft: #F9E3E5;
+  --text: #1F1415;
+  --muted: #665052;
+  --border: #E8D3D5;
+  --win: #1B6B3A;
+  --win-soft: #E3F3E8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  /* Fond doux avec deux halos carmin */
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(155, 28, 36, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 92%, rgba(92, 17, 22, 0.12), transparent 42%);
+  background-attachment: fixed;
+}
+
+.game-wrapper {
+  width: 100%;
+  max-width: 600px;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 18px 40px rgba(92, 17, 22, 0.14);
+  height: fit-content;
+}
+
+/* ---------- En-tête ---------- */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.2rem;
+}
+
+.game-header h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--accent-dark);
+}
+
+.back-btn {
+  flex-shrink: 0;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+/* ---------- Tableau des scores ---------- */
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 18px rgba(92, 17, 22, 0.25);
+}
+
+.score-box {
+  text-align: center;
+  min-width: 110px;
+}
+
+.player-name {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-bottom: 0.1rem;
+}
+
+.score-value {
+  display: inline-block;
+  font-size: 2.6rem;
+  line-height: 1.2;
+}
+
+.score-value.bump {
+  animation: bump 0.45s ease;
+}
+
+.vs-badge {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Petits points : 1 point = 1 rond rempli, jusqu'à 5 */
+.pips {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+}
+
+.pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.pip.on {
+  background-color: #FFFFFF;
+  transform: scale(1.15);
+}
+
+/* ---------- Arène ---------- */
+.arena {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--border);
+  border-radius: 18px;
+  padding: 1.25rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.arena.is-win {
+  border-left-color: var(--win);
+  background-color: var(--win-soft);
+}
+
+.arena.is-lose {
+  border-left-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.arena.is-draw {
+  border-left-color: var(--muted);
+}
+
+.status-msg {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--accent-dark);
+}
+
+.arena.is-win .status-msg { color: var(--win); }
+.arena.is-lose .status-msg { color: var(--accent); }
+.arena.is-draw .status-msg { color: var(--muted); }
+
+.duel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.duel-vs {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.picked {
+  background: var(--card);
+  padding: 0.9rem 0.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.picked-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.hand {
+  display: block;
+  font-size: 3.2rem;
+  line-height: 1.2;
+}
+
+.picked strong {
+  font-size: 1.05rem;
+  text-transform: capitalize;
+  color: var(--accent);
+}
+
+/* Les deux mains secouent pendant que l'ordinateur "réfléchit" */
+.duel.thinking .hand {
+  animation: shake 0.35s ease-in-out infinite;
+}
+
+.duel.thinking .picked:last-child .hand {
+  animation-direction: reverse;
+}
+
+/* Petit effet quand le résultat apparaît */
+.duel.reveal .hand {
+  animation: pop 0.4s ease;
+}
+
+/* ---------- Boutons de choix ---------- */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.choice-btn {
+  background-color: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 1.1rem 0.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.choice-btn:hover:not(:disabled) {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  box-shadow: 0 10px 18px rgba(155, 28, 36, 0.18);
+}
+
+.choice-btn:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.choice-btn:focus-visible,
+.reset-btn:focus-visible,
+.back-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.choice-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.emoji {
+  font-size: 2.2rem;
+}
+
+/* ---------- Bouton rejouer ---------- */
+.reset-row {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.reset-btn {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.reset-btn:hover {
+  background-color: var(--accent-dark);
+  transform: scale(1.04);
+}
+
+/* ---------- Historique ---------- */
+.history-section h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.65rem;
+  color: var(--muted);
+}
+
+.history-list {
+  list-style: none;
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-right: 0.25rem;
+}
+
+.history-list li {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  animation: slide-in 0.3s ease;
+}
+
+.history-list li.history-empty {
+  justify-content: center;
+  color: var(--muted);
+  border-style: dashed;
+  animation: none;
+}
+
+.badge-result {
+  font-size: 0.78rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-result.win  { background: var(--win-soft); color: var(--win); }
+.badge-result.lose { background: var(--accent-soft); color: var(--accent); }
+.badge-result.draw { background: #EEE6E7; color: var(--muted); }
+
+/* ---------- Animations ---------- */
+@keyframes shake {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-10px) rotate(-8deg); }
+  75%      { transform: translateY(6px) rotate(8deg); }
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.4); opacity: 0.4; }
+  70%  { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes bump {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Respect des personnes qui préfèrent moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 520px) {
+  .game-wrapper { padding: 1.25rem; border-radius: 18px; }
+  .game-header { flex-direction: column; }
+  .game-header h1 { font-size: 1.3rem; }
+  .scoreboard { padding: 1rem; }
+  .score-box { min-width: 80px; }
+  .score-value { font-size: 2.1rem; }
+  .vs-badge { font-size: 0.7rem; padding: 0.3rem 0.6rem; }
+  .hand { font-size: 2.5rem; }
+  .duel { gap: 0.4rem; }
+  .controls { gap: 0.55rem; }
+  .emoji { font-size: 1.8rem; }
+}
