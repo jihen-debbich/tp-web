@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur Universel — Jihen Debbiche</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="converter-container">
+    <header class="conv-header">
+      <div>
+        <span class="badge">Outil JS</span>
+        <h1>Convertisseur Multi-Unités</h1>
+      </div>
+      <a href="../index.html" class="home-link">Accueil TP</a>
+    </header>
+
+    <section class="card" aria-label="Interface de conversion">
+      <div class="field-group">
+        <label for="category-select">Catégorie de conversion</label>
+        <select id="category-select">
+          <option value="devises">Devises (TND, EUR, USD, GBP)</option>
+          <option value="longueur">Longueur (m, km, cm, mile)</option>
+          <option value="masse">Masse (kg, g, lb, oz)</option>
+          <option value="temperature">Température (°C, °F, K)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="amount-input">Valeur à convertir</label>
+        <input type="number" id="amount-input" value="100" step="any" placeholder="Entrez un nombre...">
+        <small id="conv-error" class="error-msg" role="alert"></small>
+      </div>
+
+      <div class="units-row">
+        <div class="field-group">
+          <label for="from-unit">De</label>
+          <select id="from-unit"></select>
+        </div>
+
+        <button type="button" id="swap-btn" class="swap-btn" aria-label="Inverser les unités" title="Inverser">
+          &#8644;
+        </button>
+
+        <div class="field-group">
+          <label for="to-unit">Vers</label>
+          <select id="to-unit"></select>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <span class="result-label">Résultat converti</span>
+        <p id="result-output" class="result-value">—</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

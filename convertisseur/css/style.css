@@ -1,0 +1,166 @@
+/* Convertisseur — Palette Rouge Carmin */
+:root {
+  --bg: #FDF7F7;
+  --card: #FFFFFF;
+  --accent: #9B1C24;
+  --accent-dark: #681016;
+  --accent-soft: #F9E3E5;
+  --text: #1F1415;
+  --muted: #665052;
+  --border: #E8D3D5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.converter-container {
+  width: 100%;
+  max-width: 520px;
+}
+
+.conv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+
+.conv-header h1 {
+  font-size: 1.65rem;
+}
+
+.home-link {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--card);
+}
+
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 12px 28px rgba(104, 16, 22, 0.08);
+}
+
+.field-group {
+  margin-bottom: 1.15rem;
+  flex: 1;
+}
+
+.field-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.field-group input, .field-group select {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.field-group input:focus, .field-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.units-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.swap-btn {
+  margin-top: 0.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.2s;
+}
+
+.swap-btn:hover {
+  background-color: var(--accent-dark);
+  transform: rotate(180deg);
+}
+
+.error-msg {
+  color: #C81E2B;
+  font-size: 0.84rem;
+  display: block;
+  min-height: 1.1rem;
+  margin-top: 0.25rem;
+}
+
+.result-box {
+  margin-top: 1rem;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #FFFFFF;
+  padding: 1.35rem;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.result-label {
+  font-size: 0.85rem;
+  opacity: 0.88;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.result-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+@media (max-width: 500px) {
+  .units-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .swap-btn {
+    align-self: center;
+    margin: 0 0 0.75rem;
+  }
+}
